@@ -1,0 +1,95 @@
+/* components/Navbar.module.css */
+
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.2rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(2, 8, 24, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: padding var(--ease), box-shadow var(--ease);
+}
+
+.navScrolled {
+  padding: 0.8rem 4rem;
+  box-shadow: 0 4px 32px rgba(0,212,255,0.06);
+}
+
+.logo {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.logo span { color: var(--accent2); }
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 2.5rem;
+}
+
+.link {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color var(--ease);
+  position: relative;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--accent);
+  transition: width var(--ease);
+}
+
+.link:hover       { color: var(--accent); }
+.link:hover::after { width: 100%; }
+.linkActive        { color: var(--accent) !important; }
+.linkActive::after { width: 100% !important; }
+
+.toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 1.2rem;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nav { padding: 1rem 1.5rem; }
+
+  .menu {
+    position: fixed;
+    top: 60px; left: 0; right: 0;
+    background: rgba(2, 8, 24, 0.97);
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    transform: translateY(-120%);
+    transition: transform 0.35s ease;
+  }
+
+  .menuOpen { transform: translateY(0) !important; }
+
+  .menu li a { display: block; padding: 0.75rem 2rem; }
+
+  .toggle { display: flex; }
+}
